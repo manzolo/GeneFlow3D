@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1426"/><stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#2a3a5a" stroke-width="1.5"/>
+  <g>
+<line x1="44.15" y1="13.00" x2="19.85" y2="13.00" stroke="#2ecc71" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="44.15" cy="13.00" r="3" fill="#2ecc71"/>
+<circle cx="19.85" cy="13.00" r="3" fill="#2ecc71"/>
+<line x1="39.99" y1="19.33" x2="24.01" y2="19.33" stroke="#e74c3c" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="39.99" cy="19.33" r="3" fill="#e74c3c"/>
+<circle cx="24.01" cy="19.33" r="3" fill="#e74c3c"/>
+<line x1="24.54" y1="25.67" x2="39.46" y2="25.67" stroke="#f1c40f" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="24.54" cy="25.67" r="3" fill="#f1c40f"/>
+<circle cx="39.46" cy="25.67" r="3" fill="#f1c40f"/>
+<line x1="19.64" y1="32.00" x2="44.36" y2="32.00" stroke="#3498db" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="19.64" cy="32.00" r="3" fill="#3498db"/>
+<circle cx="44.36" cy="32.00" r="3" fill="#3498db"/>
+<line x1="32.22" y1="38.33" x2="31.78" y2="38.33" stroke="#2ecc71" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32.22" cy="38.33" r="3" fill="#2ecc71"/>
+<circle cx="31.78" cy="38.33" r="3" fill="#2ecc71"/>
+<line x1="44.49" y1="44.67" x2="19.51" y2="44.67" stroke="#e74c3c" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="44.49" cy="44.67" r="3" fill="#e74c3c"/>
+<circle cx="19.51" cy="44.67" r="3" fill="#e74c3c"/>
+<line x1="39.10" y1="51.00" x2="24.90" y2="51.00" stroke="#f1c40f" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="39.10" cy="51.00" r="3" fill="#f1c40f"/>
+<circle cx="24.90" cy="51.00" r="3" fill="#f1c40f"/>
+  </g>
+  <path d="M32.00 7.00 L35.23 8.25 L38.26 9.50 L40.90 10.75 L42.98 12.00 L44.36 13.25 L44.97 14.50 L44.77 15.75 L43.76 17.00 L42.02 18.25 L39.64 19.50 L36.79 20.75 L33.63 22.00 L30.37 23.25 L27.21 24.50 L24.36 25.75 L21.98 27.00 L20.24 28.25 L19.23 29.50 L19.03 30.75 L19.64 32.00 L21.02 33.25 L23.10 34.50 L25.74 35.75 L28.77 37.00 L32.00 38.25 L35.23 39.50 L38.26 40.75 L40.90 42.00 L42.98 43.25 L44.36 44.50 L44.97 45.75 L44.77 47.00 L43.76 48.25 L42.02 49.50 L39.64 50.75 L36.79 52.00 L33.63 53.25 L30.37 54.50 L27.21 55.75 L24.36 57.00" fill="none" stroke="#5fa8ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32.00 7.00 L28.77 8.25 L25.74 9.50 L23.10 10.75 L21.02 12.00 L19.64 13.25 L19.03 14.50 L19.23 15.75 L20.24 17.00 L21.98 18.25 L24.36 19.50 L27.21 20.75 L30.37 22.00 L33.63 23.25 L36.79 24.50 L39.64 25.75 L42.02 27.00 L43.76 28.25 L44.77 29.50 L44.97 30.75 L44.36 32.00 L42.98 33.25 L40.90 34.50 L38.26 35.75 L35.23 37.00 L32.00 38.25 L28.77 39.50 L25.74 40.75 L23.10 42.00 L21.02 43.25 L19.64 44.50 L19.03 45.75 L19.23 47.00 L20.24 48.25 L21.98 49.50 L24.36 50.75 L27.21 52.00 L30.37 53.25 L33.63 54.50 L36.79 55.75 L39.64 57.00" fill="none" stroke="#ff7eb6" stroke-width="4" stroke-linecap="round"/>
+</svg>
