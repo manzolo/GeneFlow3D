@@ -85,18 +85,45 @@ export const CODON_TABLE: Record<string, string> = {
   GGU: 'G', GGC: 'G', GGA: 'G', GGG: 'G',
 };
 
-// Nome esteso degli amminoacidi (per i pannelli informativi).
-export const AMINO_ACID_NAMES: Record<string, string> = {
-  A: 'Alanina', R: 'Arginina', N: 'Asparagina', D: 'Aspartato',
-  C: 'Cisteina', E: 'Glutammato', Q: 'Glutammina', G: 'Glicina',
-  H: 'Istidina', I: 'Isoleucina', L: 'Leucina', K: 'Lisina',
-  M: 'Metionina', F: 'Fenilalanina', P: 'Prolina', S: 'Serina',
-  T: 'Treonina', W: 'Triptofano', Y: 'Tirosina', V: 'Valina',
-  '*': 'Stop',
+// Nome esteso degli amminoacidi, in italiano e inglese.
+export const AMINO_ACID_NAMES: Record<'it' | 'en', Record<string, string>> = {
+  it: {
+    A: 'Alanina', R: 'Arginina', N: 'Asparagina', D: 'Aspartato',
+    C: 'Cisteina', E: 'Glutammato', Q: 'Glutammina', G: 'Glicina',
+    H: 'Istidina', I: 'Isoleucina', L: 'Leucina', K: 'Lisina',
+    M: 'Metionina', F: 'Fenilalanina', P: 'Prolina', S: 'Serina',
+    T: 'Treonina', W: 'Triptofano', Y: 'Tirosina', V: 'Valina',
+    '*': 'Stop',
+  },
+  en: {
+    A: 'Alanine', R: 'Arginine', N: 'Asparagine', D: 'Aspartate',
+    C: 'Cysteine', E: 'Glutamate', Q: 'Glutamine', G: 'Glycine',
+    H: 'Histidine', I: 'Isoleucine', L: 'Leucine', K: 'Lysine',
+    M: 'Methionine', F: 'Phenylalanine', P: 'Proline', S: 'Serine',
+    T: 'Threonine', W: 'Tryptophan', Y: 'Tyrosine', V: 'Valine',
+    '*': 'Stop',
+  },
 };
+
+export function aminoName(aa: string, lang: 'it' | 'en' = 'it'): string {
+  return AMINO_ACID_NAMES[lang][aa] ?? aa;
+}
 
 export function codonToAmino(codon: string): string {
   return CODON_TABLE[codon] ?? '?';
+}
+
+/** Tutti i 64 codoni dell'mRNA, in ordine U,C,A,G (ordine classico della tabella). */
+export const ALL_CODONS: string[] = (() => {
+  const order = ['U', 'C', 'A', 'G'];
+  const out: string[] = [];
+  for (const a of order) for (const b of order) for (const c of order) out.push(a + b + c);
+  return out;
+})();
+
+/** Codoni che codificano un dato amminoacido (codice 1-lettera). */
+export function codonsForAmino(aa: string): string[] {
+  return ALL_CODONS.filter((c) => CODON_TABLE[c] === aa);
 }
 
 /** Anticodone del tRNA: complementare al codone (letto in antiparallelo). */
@@ -148,6 +175,13 @@ export function aminoColor(aa: string): string {
   return CATEGORY_COLORS[AMINO_CATEGORY[aa]] ?? '#bdc3c7';
 }
 
+export type AminoCategory = 'hydrophobic' | 'polar' | 'acidic' | 'basic' | 'stop';
+
+export function aminoCategory(aa: string): AminoCategory {
+  if (aa === '*') return 'stop';
+  return (AMINO_CATEGORY[aa] as AminoCategory) ?? 'polar';
+}
+
 // ----------------------------------------------------------------------------
 //  Sequenza demo: inizio del gene della beta-globina umana (HBB), filamento
 //  codificante. Inizia col codone AUG (Met). Fonte: NCBI.
@@ -157,3 +191,24 @@ export const DEMO_GENE = {
   // Filamento codificante (sense), 5' -> 3'.
   coding: parseDNA('ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCC'),
 };
+
+// ----------------------------------------------------------------------------
+//  Confronto fra specie: stesso tratto del gene (esone 1 di HBB, 11 codoni)
+//  in 4 specie. Sequenze didattiche allineate per posizione, che mostrano:
+//   - mutazioni sinonime (batterio: proteina identica, codoni diversi)
+//   - mutazioni non-sinonime (topo E→D, pianta E→Q al residuo 7)
+// ----------------------------------------------------------------------------
+export const COMPARE_GENE_NAME = 'HBB (β-globina) — esone 1';
+
+export type SpeciesId = 'human' | 'mouse' | 'bacterium' | 'plant';
+
+export const SPECIES: { id: SpeciesId; coding: DNABase[] }[] = [
+  { id: 'human', coding: parseDNA('ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCC') },
+  { id: 'mouse', coding: parseDNA('ATGGTGCACCTGACGCCTGATGAGAAGTCTGCC') },
+  { id: 'bacterium', coding: parseDNA('ATGGTACATTTAACACCAGAAGAAAAAAGTGCT') },
+  { id: 'plant', coding: parseDNA('ATGGTGCATCTCACTCCACAGGAAAAGAGCGCT') },
+];
+
+export function speciesCoding(id: SpeciesId): DNABase[] {
+  return SPECIES.find((s) => s.id === id)!.coding;
+}
