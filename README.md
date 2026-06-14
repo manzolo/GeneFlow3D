@@ -118,10 +118,11 @@ Settings → Pages → **Source: GitHub Actions**. The site is published at
 
 ## 🙏 Crediti & Fonti / Credits & Sources
 
-**Consulenza biologica / Biology advisor:** 🧬 **Giada Magni** — biologa, per le
-preziosissime informazioni scientifiche (solco maggiore/minore, forme A/B/Z del
-DNA e altri dettagli di accuratezza). / biologist, for the invaluable scientific
-guidance (major/minor grooves, A/B/Z DNA forms and other accuracy details).
+**Consulenza biologica / Biology advisor:** 🧬 **Giada Magni** — biologa presso il
+**CNR-IFAC**, per le preziosissime informazioni scientifiche (solco maggiore/minore,
+forme A/B/Z del DNA e altri dettagli di accuratezza). / biologist at **CNR-IFAC**, for
+the invaluable scientific guidance (major/minor grooves, A/B/Z DNA forms and other
+accuracy details).
 
 **Fonti dei dati / Data sources:**
 
