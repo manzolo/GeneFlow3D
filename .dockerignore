@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.git
+.github
+.gitignore
+*.log
+.env
+.env.*
+.DS_Store
+Makefile
+README.md
+docker-compose*.yml
+Dockerfile*
